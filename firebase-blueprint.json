@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public portfolio profile, hero copy, metrics, contact details, and branding asset paths.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fullNameBn": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "roleBn": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "heroLeadLine1": { "type": "string", "maxLength": 240 },
+        "heroLeadLine2": { "type": "string", "maxLength": 240 },
+        "heroLeadLine1Bn": { "type": "string", "maxLength": 240 },
+        "heroLeadLine2Bn": { "type": "string", "maxLength": 240 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "summaryBn": { "type": "string", "maxLength": 2000 },
+        "location": { "type": "string", "maxLength": 240 },
+        "locationBn": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "phoneIntl": { "type": "string", "maxLength": 60 },
+        "email": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "whatsappUrl": { "type": "string", "maxLength": 500 },
+        "behanceUrl": { "type": "string", "maxLength": 500 },
+        "portrait": { "type": "string", "maxLength": 1000 },
+        "logoImage": { "type": "string", "maxLength": 1000 },
+        "logoPng": { "type": "string", "maxLength": 1000 },
+        "logoMarkPng": { "type": "string", "maxLength": 1000 },
+        "stat1Value": { "type": "string", "maxLength": 40 },
+        "stat1Label": { "type": "string", "maxLength": 120 },
+        "stat1LabelBn": { "type": "string", "maxLength": 120 },
+        "stat2Value": { "type": "string", "maxLength": 40 },
+        "stat2Label": { "type": "string", "maxLength": 120 },
+        "stat2LabelBn": { "type": "string", "maxLength": 120 },
+        "stat3Value": { "type": "string", "maxLength": 40 },
+        "stat3Label": { "type": "string", "maxLength": 120 },
+        "stat3LabelBn": { "type": "string", "maxLength": 120 },
+        "worksInitialized": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "nameBn",
+        "fullName",
+        "fullNameBn",
+        "role",
+        "roleBn",
+        "email",
+        "updatedAt"
+      ]
+    },
+    "Work": {
+      "title": "Work",
+      "description": "Portfolio design showcase item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "titleBn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": {
+          "type": "string",
+          "enum": ["printdesign", "socialmediadesign", "typography", "eventbranding"]
+        },
+        "categoryLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "categoryLabelBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "descriptionBn": { "type": "string", "maxLength": 1500 },
+        "image": { "type": "string", "maxLength": 1000 },
+        "videoUrl": { "type": "string", "maxLength": 1000, "pattern": "^$|^https?://.+" },
+        "tools": { "type": "array", "description": "Up to 15 tool names" },
+        "aspect": { "type": "string", "enum": ["wide", "square"] },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "titleBn",
+        "category",
+        "categoryLabel",
+        "categoryLabelBn",
+        "description",
+        "descriptionBn",
+        "image",
+        "tools",
+        "aspect",
+        "order",
+        "updatedAt"
+      ]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Expertise / service card item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "titleBn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "desc": { "type": "string", "maxLength": 1000 },
+        "descBn": { "type": "string", "maxLength": 1000 },
+        "accent": {
+          "type": "string",
+          "enum": ["cyan", "blue", "indigo", "purple", "teal", "amber"]
+        },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleBn", "desc", "descBn", "accent", "order", "updatedAt"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Software or creative tool displayed in the marquee and profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "label", "order", "updatedAt"]
+    },
+    "Education": {
+      "title": "Education",
+      "description": "Academic qualification or skill development course.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["academic", "course"] },
+        "degree": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "degreeBn": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "institute": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "instituteBn": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "year": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "yearBn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "group": { "type": "string", "maxLength": 120 },
+        "groupBn": { "type": "string", "maxLength": 120 },
+        "gpa": { "type": "string", "maxLength": 120 },
+        "gpaBn": { "type": "string", "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 500 },
+        "noteBn": { "type": "string", "maxLength": 500 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "kind",
+        "degree",
+        "degreeBn",
+        "institute",
+        "instituteBn",
+        "year",
+        "yearBn",
+        "order",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Private client inquiry submitted from the public contact form.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "projectType": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "minLength": 8, "maxLength": 3000 },
+        "channel": { "type": "string", "enum": ["whatsapp", "email"] },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "projectType", "message", "channel", "status", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted admin allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "Publication": {
+      "title": "Publication",
+      "description": "External article or interview link with preview metadata.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["article", "interview", "book_review"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "titleBn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "url": { "type": "string", "maxLength": 1000, "pattern": "^$|^https?://.+" },
+        "source": { "type": "string", "maxLength": 120 },
+        "excerpt": { "type": "string", "maxLength": 1000 },
+        "excerptBn": { "type": "string", "maxLength": 1000 },
+        "image": { "type": "string", "maxLength": 1000 },
+        "publishedDate": { "type": "string", "maxLength": 60 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "kind",
+        "title",
+        "titleBn",
+        "url",
+        "source",
+        "excerpt",
+        "excerptBn",
+        "image",
+        "publishedDate",
+        "order",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Directly uploaded compressed image stored for reuse across portfolio works, articles, and profile.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 650000,
+          "pattern": "^data:image/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$"
+        },
+        "mimeType": { "type": "string", "enum": ["image/webp", "image/jpeg", "image/png"] },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "sizeBytes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "dataUrl",
+        "mimeType",
+        "width",
+        "height",
+        "sizeBytes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteItem": {
+      "title": "SiteItem",
+      "description": "Generic editable item for Workflow steps, FAQs, Useful Links, Social Links, and Personal Details.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["process", "faq", "useful_link", "social_link", "personal_detail"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "titleBn": { "type": "string", "maxLength": 300 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "bodyBn": { "type": "string", "maxLength": 2000 },
+        "url": { "type": "string", "maxLength": 1000, "pattern": "^$|^https?://.+" },
+        "icon": { "type": "string", "maxLength": 40 },
+        "accent": {
+          "type": "string",
+          "enum": ["cyan", "blue", "indigo", "purple", "teal", "amber"]
+        },
+        "meta": { "type": "string", "maxLength": 40 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "kind",
+        "title",
+        "titleBn",
+        "body",
+        "bodyBn",
+        "url",
+        "icon",
+        "accent",
+        "meta",
+        "order",
+        "updatedAt"
+      ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Per-section cleared flag so intentionally emptied collections do not restore default items.",
+      "type": "object",
+      "properties": {
+        "cleared": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cleared", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/site_settings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public site configuration stored at document ID 'public'."
+    },
+    "/works/{workId}": {
+      "schema": { "$ref": "#/entities/Work" },
+      "description": "Public portfolio design showcase items."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Public service and expertise cards."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/Skill" },
+      "description": "Public software and tool entries."
+    },
+    "/education/{eduId}": {
+      "schema": { "$ref": "#/entities/Education" },
+      "description": "Public academic qualifications and skill courses."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Client project inquiries (public create, admin-only read/update/delete)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Trusted admin role records keyed by Firebase Auth UID."
+    },
+    "/publications/{pubId}": {
+      "schema": { "$ref": "#/entities/Publication" },
+      "description": "Public article and interview links with preview metadata."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Directly uploaded compressed images referenced via media:<mediaId>."
+    },
+    "/site_items/{itemId}": {
+      "schema": { "$ref": "#/entities/SiteItem" },
+      "description": "Workflow steps, FAQs, useful links, social links, and personal details."
+    },
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Per-section cleared flag documents keyed by section name."
+    }
+  }
+}
